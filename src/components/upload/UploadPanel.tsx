@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { DatabaseBackup, FileSpreadsheet, UploadCloud } from "lucide-react";
+import { FileSpreadsheet, UploadCloud } from "lucide-react";
 import type { UploadResult } from "@/types/application";
 
 const MAX_FILE_SIZE = 15 * 1024 * 1024;
@@ -54,26 +54,6 @@ export function UploadPanel() {
       setFiles([]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function loadSampleData() {
-    setBusy(true);
-    setError(null);
-    setResult(null);
-
-    try {
-      const response = await fetch("/api/sample", { method: "POST" });
-      const payload = (await response.json()) as UploadResult;
-      if (!response.ok) {
-        throw new Error(payload.errors?.[0]?.message || "Unable to load starter data");
-      }
-
-      setResult(payload);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to load starter data");
     } finally {
       setBusy(false);
     }
@@ -158,15 +138,6 @@ export function UploadPanel() {
           >
             <UploadCloud className="h-4 w-4" aria-hidden />
             {busy ? "Processing..." : "Import Checklist"}
-          </button>
-          <button
-            type="button"
-            onClick={loadSampleData}
-            disabled={busy}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-brand-line bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-brand-red hover:text-brand-red disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <DatabaseBackup className="h-4 w-4" aria-hidden />
-            Load Starter Data
           </button>
         </div>
       </section>

@@ -3,9 +3,9 @@ import "@/app/globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 
 export const metadata: Metadata = {
-  title: "Security Scope Mapper | Security Engineering Department",
+  title: "Security Scope Mapper | Security Team",
   description:
-    "VAPT checklist consolidation, readiness scoring, and pentest map generation for Security Engineering Department."
+    "VAPT checklist consolidation, readiness scoring, and pentest map generation for security teams."
 };
 
 export default function RootLayout({

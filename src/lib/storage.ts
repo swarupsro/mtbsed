@@ -51,13 +51,6 @@ export async function addApplications(
   return applications;
 }
 
-export async function replaceWithSample(
-  sampleApplications: ApplicationRecord[]
-): Promise<ApplicationRecord[]> {
-  await saveApplications(sampleApplications);
-  return sampleApplications;
-}
-
 async function readBundledApplications(): Promise<ApplicationRecord[]> {
   try {
     const content = await fs.readFile(BUNDLED_DB_PATH, "utf8");

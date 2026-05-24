@@ -14,14 +14,14 @@ export async function getCurrentSession(): Promise<AuthSession> {
     authenticated: true,
     provider: "placeholder",
     user: {
-      id: "security-engineering-placeholder",
-      name: "Security Engineering Analyst",
+      id: "security-analyst-placeholder",
+      name: "Security Analyst",
       email: "security-analyst@internal.local",
-      roles: ["security-engineering"]
+      roles: ["security-team"]
     }
   };
 }
 
-export function isSecurityEngineeringUser(session: AuthSession): boolean {
-  return session.user.roles.includes("security-engineering");
+export function isSecurityTeamUser(session: AuthSession): boolean {
+  return session.user.roles.includes("security-team");
 }

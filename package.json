@@ -2,7 +2,7 @@
   "name": "security-scope-mapper",
   "version": "1.0.0",
   "private": true,
-  "description": "Security Engineering Department VAPT checklist consolidation and pentest map platform.",
+  "description": "Security team VAPT checklist consolidation and pentest map platform.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

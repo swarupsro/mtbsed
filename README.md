@@ -1,6 +1,6 @@
 # Security Scope Mapper
 
-Security Engineering Department web application for VAPT checklist intake, consolidation, readiness scoring, and pentest map generation.
+Security team web application for VAPT checklist intake, consolidation, readiness scoring, and pentest map generation.
 
 ## Stack
 
@@ -66,7 +66,6 @@ The parser is intentionally tolerant of minor column naming differences and extr
 - Pentest map generator with printable UI and PDF export
 - Consolidated Excel export
 - Missing information Excel export
-- Starter parsed data loaded from `data/applications.json`
 - Authentication placeholder for future Microsoft Entra ID/AD login integration
 
 ## Readiness Score
@@ -95,7 +94,7 @@ Status bands:
 - Uploaded workbook content is parsed as data only.
 - Excel values are sanitized before display and before export.
 - React output escaping is used for displayed checklist values.
-- Local JSON storage is for initial deployment and demos only.
+- Local JSON storage is intended for initial deployment only.
 
 ## Storage
 
