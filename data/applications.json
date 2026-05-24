@@ -10,7 +10,7 @@
     "appType": "Web",
     "environments": ["Production/Live", "UAT"],
     "exposure": "Internet-facing",
-    "applicationUrl": "https://digital.example.com",
+    "applicationUrl": "https://digital-portal.internal",
     "appServerIp": "10.20.14.21",
     "webServerIp": "172.16.8.44",
     "dbServerIp": "10.30.4.18",
@@ -44,7 +44,7 @@
         { "id": "sample-general-desc", "sheet": "General Information", "label": "Application Description", "information": "Customer-facing internet banking portal for retail account access.", "required": true, "missing": false }
       ],
       "web": [
-        { "id": "sample-web-url", "sheet": "Web App", "label": "Application URL", "environment": "Production", "information": "https://digital.example.com", "required": true, "missing": false },
+        { "id": "sample-web-url", "sheet": "Web App", "label": "Application URL", "environment": "Production", "information": "https://digital-portal.internal", "required": true, "missing": false },
         { "id": "sample-web-db", "sheet": "Web App", "label": "DB Type/Version", "environment": "Production", "information": "Oracle 19c", "required": true, "missing": false }
       ],
       "mobile": []

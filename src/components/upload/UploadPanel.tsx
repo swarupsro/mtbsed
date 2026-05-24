@@ -68,12 +68,12 @@ export function UploadPanel() {
       const response = await fetch("/api/sample", { method: "POST" });
       const payload = (await response.json()) as UploadResult;
       if (!response.ok) {
-        throw new Error(payload.errors?.[0]?.message || "Unable to load sample data");
+        throw new Error(payload.errors?.[0]?.message || "Unable to load starter data");
       }
 
       setResult(payload);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to load sample data");
+      setError(err instanceof Error ? err.message : "Unable to load starter data");
     } finally {
       setBusy(false);
     }
@@ -81,12 +81,25 @@ export function UploadPanel() {
 
   return (
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
-      <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
+      <section className="overflow-hidden rounded-md border border-brand-line bg-white shadow-panel">
+        <div className="flex items-center justify-between border-b border-brand-line bg-slate-50 px-5 py-4">
+          <div>
+            <h2 className="text-sm font-semibold text-brand-ink">Checklist Intake</h2>
+            <p className="mt-1 text-xs font-medium text-slate-500">
+              Excel workbook import
+            </p>
+          </div>
+          <span className="rounded bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 ring-1 ring-brand-line">
+            Max 15 MB
+          </span>
+        </div>
         <label
           htmlFor="checklist-files"
-          className="flex min-h-64 cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center transition hover:border-brand-red hover:bg-red-50/40"
+          className="m-5 flex min-h-72 cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-slate-300 bg-white px-6 py-10 text-center transition hover:border-brand-red hover:bg-red-50/40"
         >
-          <UploadCloud className="h-10 w-10 text-brand-red" aria-hidden />
+          <span className="flex h-14 w-14 items-center justify-center rounded-md bg-red-50 text-brand-red ring-1 ring-red-100">
+            <UploadCloud className="h-7 w-7" aria-hidden />
+          </span>
           <span className="mt-4 text-base font-semibold text-brand-ink">
             Upload Excel checklists
           </span>
@@ -106,7 +119,7 @@ export function UploadPanel() {
         </label>
 
         {files.length > 0 ? (
-          <div className="mt-5 space-y-2">
+          <div className="mx-5 mb-5 space-y-2">
             {files.map((file) => {
               const invalid =
                 !ALLOWED_EXTENSIONS.test(file.name) || file.size > MAX_FILE_SIZE;
@@ -131,17 +144,17 @@ export function UploadPanel() {
         ) : null}
 
         {error ? (
-          <div className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <div className="mx-5 mb-5 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
           </div>
         ) : null}
 
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 border-t border-brand-line bg-slate-50 px-5 py-4">
           <button
             type="button"
             onClick={handleUpload}
             disabled={busy}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-brand-red px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-redDark disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-brand-red px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-redDark hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
           >
             <UploadCloud className="h-4 w-4" aria-hidden />
             {busy ? "Processing..." : "Import Checklist"}
@@ -153,7 +166,7 @@ export function UploadPanel() {
             className="inline-flex h-10 items-center gap-2 rounded-md border border-brand-line bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-brand-red hover:text-brand-red disabled:cursor-not-allowed disabled:opacity-60"
           >
             <DatabaseBackup className="h-4 w-4" aria-hidden />
-            Load Sample Data
+            Load Starter Data
           </button>
         </div>
       </section>

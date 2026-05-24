@@ -66,7 +66,7 @@ The parser is intentionally tolerant of minor column naming differences and extr
 - Pentest map generator with printable UI and PDF export
 - Consolidated Excel export
 - Missing information Excel export
-- Sample parsed data loaded from `data/applications.json`
+- Starter parsed data loaded from `data/applications.json`
 - Authentication placeholder for future Microsoft Entra ID/AD login integration
 
 ## Readiness Score

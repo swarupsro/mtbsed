@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BarChart3,
   ClipboardCheck,
   FileDown,
+  LockKeyhole,
   LayoutDashboard,
   ListChecks,
   Map,
@@ -27,18 +27,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-brand-mist text-brand-ink">
-      <aside className="no-print fixed inset-y-0 left-0 hidden w-72 border-r border-brand-line bg-brand-ink text-white lg:block">
+    <div className="min-h-screen bg-[#f4f6f8] text-brand-ink">
+      <aside className="no-print fixed inset-y-0 left-0 hidden w-72 border-r border-slate-800 bg-brand-ink text-white lg:block">
         <div className="flex h-full flex-col">
           <div className="border-b border-white/10 px-6 py-6">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-red">
+              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-red shadow-lg shadow-brand-red/25">
                 <ShieldCheck className="h-6 w-6" aria-hidden />
               </div>
               <div>
-                <p className="text-lg font-semibold leading-tight">Security Scope Mapper</p>
+                <p className="text-base font-semibold leading-tight">Security Scope</p>
                 <p className="text-xs uppercase text-white/60">
-                  Security Engineering
+                  Engineering Console
                 </p>
               </div>
             </div>
@@ -55,10 +55,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white",
-                    active && "bg-brand-red text-white shadow-lg shadow-brand-red/20"
+                    "group relative flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white",
+                    active && "bg-white/10 text-white"
                   )}
                 >
+                  <span
+                    className={cn(
+                      "absolute left-0 h-5 w-1 rounded-r bg-transparent",
+                      active && "bg-brand-red"
+                    )}
+                  />
                   <Icon className="h-4 w-4" aria-hidden />
                   {item.label}
                 </Link>
@@ -67,10 +73,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="border-t border-white/10 px-6 py-5">
-            <div className="rounded-md border border-white/10 bg-white/5 p-4">
+            <div className="rounded-md border border-white/10 bg-white/[0.06] p-4">
               <div className="flex items-center gap-2 text-sm font-semibold">
-                <BarChart3 className="h-4 w-4 text-brand-red" aria-hidden />
-                AD Login Placeholder
+                <LockKeyhole className="h-4 w-4 text-brand-red" aria-hidden />
+                Access Control
               </div>
               <p className="mt-2 text-xs leading-5 text-white/55">
                 Microsoft Entra ID integration hook is reserved for production.
@@ -87,8 +93,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <ShieldCheck className="h-5 w-5" aria-hidden />
             </div>
             <div>
-              <p className="font-semibold">Security Scope Mapper</p>
-              <p className="text-xs text-slate-500">Security Engineering</p>
+              <p className="font-semibold">Security Scope</p>
+              <p className="text-xs text-slate-500">Engineering Console</p>
             </div>
           </div>
           <nav className="mt-3 flex gap-2 overflow-x-auto pb-1">

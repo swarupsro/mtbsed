@@ -1,14 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import {
   AlertTriangle,
   Database,
+  FileDown,
   Globe2,
   Laptop,
   Server,
   ShieldCheck,
   Smartphone,
-  Target
+  Target,
+  UploadCloud
 } from "lucide-react";
 import { buildDashboardSummary } from "@/lib/analytics";
 import { useApplications } from "@/hooks/useApplications";
@@ -36,6 +39,54 @@ export function DashboardClient() {
   return (
     <>
       <PageHeader eyebrow="Application Security" title="Security Scope Dashboard" />
+
+      <section className="mb-5 overflow-hidden rounded-md border border-slate-800 bg-brand-ink text-white shadow-panel">
+        <div className="grid gap-5 p-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded bg-brand-red px-2.5 py-1 text-xs font-semibold">
+                Live Scope
+              </span>
+              <span className="rounded border border-white/15 px-2.5 py-1 text-xs font-semibold text-white/70">
+                {summary.totalApplications} applications
+              </span>
+            </div>
+            <h2 className="mt-4 max-w-3xl text-2xl font-semibold leading-tight">
+              Consolidated VAPT readiness, exposure, and infrastructure scope.
+            </h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <Signal label="Ready score" value={`${summary.averageReadiness}%`} />
+              <Signal label="Internet-facing" value={summary.internetFacing} />
+              <Signal label="Open gaps" value={summary.missingItems} />
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between gap-4 rounded-md border border-white/10 bg-white/[0.06] p-4">
+            <div>
+              <p className="text-sm font-semibold">Current intake status</p>
+              <p className="mt-2 text-sm leading-6 text-white/65">
+                Imported application scope is available for security review and reporting.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/upload"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-white px-3 text-sm font-semibold text-brand-ink hover:bg-slate-100"
+              >
+                <UploadCloud className="h-4 w-4" aria-hidden />
+                Upload
+              </Link>
+              <Link
+                href="/reports"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-white/15 px-3 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                <FileDown className="h-4 w-4" aria-hidden />
+                Reports
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
@@ -178,5 +229,14 @@ export function DashboardClient() {
         <ApplicationTable applications={applications} />
       </div>
     </>
+  );
+}
+
+function Signal({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="rounded-md border border-white/10 bg-white/[0.06] px-4 py-3">
+      <p className="text-xs font-semibold uppercase text-white/55">{label}</p>
+      <p className="mt-2 text-2xl font-semibold leading-none text-white">{value}</p>
+    </div>
   );
 }

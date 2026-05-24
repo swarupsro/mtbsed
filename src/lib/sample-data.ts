@@ -13,7 +13,7 @@ export const sampleApplications: ApplicationRecord[] = [
     appType: "Web",
     environments: ["Production/Live", "UAT"],
     exposure: "Internet-facing",
-    applicationUrl: "https://digital.example.com",
+    applicationUrl: "https://digital-portal.internal",
     appServerIp: "10.20.14.21",
     webServerIp: "172.16.8.44",
     dbServerIp: "10.30.4.18",
@@ -98,7 +98,7 @@ export const sampleApplications: ApplicationRecord[] = [
           sheet: "Web App",
           label: "Application URL",
           environment: "Production",
-          information: "https://digital.example.com",
+          information: "https://digital-portal.internal",
           required: true,
           missing: false
         },
