@@ -17,7 +17,10 @@ export async function GET() {
     type: "buffer"
   }) as Buffer;
 
-  return new Response(buffer, {
+  const body = new ArrayBuffer(buffer.byteLength);
+  new Uint8Array(body).set(buffer);
+
+  return new Response(body, {
     headers: {
       "Content-Type":
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

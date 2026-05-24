@@ -1,8 +1,13 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import type { ApplicationRecord } from "@/types/application";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const BUNDLED_DB_PATH = path.join(process.cwd(), "data", "applications.json");
+const DATA_DIR =
+  process.env.VERCEL === "1"
+    ? path.join(os.tmpdir(), "mtbsed")
+    : path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "applications.json");
 
 async function ensureDataDir() {
@@ -16,7 +21,7 @@ export async function getApplications(): Promise<ApplicationRecord[]> {
     return Array.isArray(parsed) ? parsed : [];
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      return [];
+      return readBundledApplications();
     }
 
     throw error;
@@ -51,4 +56,18 @@ export async function replaceWithSample(
 ): Promise<ApplicationRecord[]> {
   await saveApplications(sampleApplications);
   return sampleApplications;
+}
+
+async function readBundledApplications(): Promise<ApplicationRecord[]> {
+  try {
+    const content = await fs.readFile(BUNDLED_DB_PATH, "utf8");
+    const parsed = JSON.parse(content) as ApplicationRecord[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      return [];
+    }
+
+    throw error;
+  }
 }
