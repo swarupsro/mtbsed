@@ -39,7 +39,7 @@ export function MissingInformationClient() {
   }, [applications, query]);
 
   if (loading) {
-    return <div className="rounded-md border border-mtb-line bg-white p-6">Loading...</div>;
+    return <div className="rounded-md border border-brand-line bg-white p-6">Loading...</div>;
   }
 
   if (error) {
@@ -54,10 +54,10 @@ export function MissingInformationClient() {
     <>
       <PageHeader eyebrow="Checklist Gaps" title="Missing Information" />
 
-      <section className="rounded-md border border-mtb-line bg-white shadow-panel">
-        <div className="flex flex-col gap-3 border-b border-mtb-line p-4 md:flex-row md:items-center md:justify-between">
+      <section className="rounded-md border border-brand-line bg-white shadow-panel">
+        <div className="flex flex-col gap-3 border-b border-brand-line p-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-mtb-ink">Open Items</h2>
+            <h2 className="text-sm font-semibold text-brand-ink">Open Items</h2>
             <p className="mt-1 text-sm text-slate-500">
               {rows.length} missing entries across {applications.length} applications
             </p>
@@ -68,13 +68,13 @@ export function MissingInformationClient() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search missing items"
-              className="h-10 w-full rounded-md border border-mtb-line pl-9 pr-3 text-sm outline-none focus:border-mtb-red focus:ring-2 focus:ring-mtb-red/15"
+              className="h-10 w-full rounded-md border border-brand-line pl-9 pr-3 text-sm outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/15"
             />
           </div>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-mtb-line text-sm">
+          <table className="min-w-full divide-y divide-brand-line text-sm">
             <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-3">Application</th>
@@ -84,17 +84,17 @@ export function MissingInformationClient() {
                 <th className="px-4 py-3">Readiness</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-mtb-line">
+            <tbody className="divide-y divide-brand-line">
               {rows.map(({ app, item }) => (
                 <tr key={`${app.id}-${item.sheet}-${item.label}-${item.reason}`}>
                   <td className="px-4 py-3">
-                    <p className="font-semibold text-mtb-ink">{app.applicationName}</p>
+                    <p className="font-semibold text-brand-ink">{app.applicationName}</p>
                     <p className="mt-1 text-xs text-slate-500">
                       {app.appType} - {app.environments.join(", ")}
                     </p>
                   </td>
                   <td className="px-4 py-3 text-slate-600">{item.sheet}</td>
-                  <td className="px-4 py-3 font-medium text-mtb-red">{item.label}</td>
+                  <td className="px-4 py-3 font-medium text-brand-red">{item.label}</td>
                   <td className="px-4 py-3 text-slate-600">{item.reason}</td>
                   <td className="px-4 py-3">
                     <ReadinessBadge

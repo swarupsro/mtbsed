@@ -5,7 +5,7 @@ export const sampleApplications: ApplicationRecord[] = [
     id: "sample-internet-banking",
     sourceFileName: "Internet_Banking_VAPT_Checklist.xlsx",
     uploadedAt: "2026-05-24T08:30:00.000Z",
-    applicationName: "MTB Internet Banking Portal",
+    applicationName: "Digital Banking Portal",
     description:
       "Customer-facing internet banking portal for retail account access, fund transfer, cards, and service requests.",
     businessOwner: "Digital Banking",
@@ -13,7 +13,7 @@ export const sampleApplications: ApplicationRecord[] = [
     appType: "Web",
     environments: ["Production/Live", "UAT"],
     exposure: "Internet-facing",
-    applicationUrl: "https://ib.mutualtrustbank.com",
+    applicationUrl: "https://digital.example.com",
     appServerIp: "10.20.14.21",
     webServerIp: "172.16.8.44",
     dbServerIp: "10.30.4.18",
@@ -78,7 +78,7 @@ export const sampleApplications: ApplicationRecord[] = [
           id: "sample-general-name",
           sheet: "General Information",
           label: "Application Name",
-          information: "MTB Internet Banking Portal",
+          information: "Digital Banking Portal",
           required: true,
           missing: false
         },
@@ -98,7 +98,7 @@ export const sampleApplications: ApplicationRecord[] = [
           sheet: "Web App",
           label: "Application URL",
           environment: "Production",
-          information: "https://ib.mutualtrustbank.com",
+          information: "https://digital.example.com",
           required: true,
           missing: false
         },
@@ -119,7 +119,7 @@ export const sampleApplications: ApplicationRecord[] = [
     id: "sample-mobile-wallet",
     sourceFileName: "Mobile_Wallet_Checklist.xlsx",
     uploadedAt: "2026-05-24T08:45:00.000Z",
-    applicationName: "MTB Mobile Wallet",
+    applicationName: "Mobile Wallet Platform",
     description:
       "Android and iOS wallet application supporting account overview, bill pay, QR payment, and card controls.",
     businessOwner: "Digital Channels",
@@ -207,7 +207,7 @@ export const sampleApplications: ApplicationRecord[] = [
           id: "sample-mobile-general-name",
           sheet: "General Information",
           label: "Application Name",
-          information: "MTB Mobile Wallet",
+          information: "Mobile Wallet Platform",
           required: true,
           missing: false
         }

@@ -16,7 +16,7 @@ export async function getCurrentSession(): Promise<AuthSession> {
     user: {
       id: "security-engineering-placeholder",
       name: "Security Engineering Analyst",
-      email: "ad-login-pending@mutualtrustbank.com",
+      email: "ad-login-pending@example.com",
       roles: ["security-engineering"]
     }
   };

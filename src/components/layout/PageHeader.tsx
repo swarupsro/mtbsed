@@ -11,11 +11,11 @@ export function PageHeader({
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow ? (
-          <p className="text-xs font-semibold uppercase text-mtb-red">
+          <p className="text-xs font-semibold uppercase text-brand-red">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="mt-1 text-2xl font-semibold text-mtb-ink sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-semibold text-brand-ink sm:text-3xl">
           {title}
         </h1>
       </div>

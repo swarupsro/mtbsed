@@ -22,7 +22,7 @@ export function DashboardClient() {
   const summary = buildDashboardSummary(applications);
 
   if (loading) {
-    return <div className="rounded-md border border-mtb-line bg-white p-6">Loading...</div>;
+    return <div className="rounded-md border border-brand-line bg-white p-6">Loading...</div>;
   }
 
   if (error) {
@@ -35,7 +35,7 @@ export function DashboardClient() {
 
   return (
     <>
-      <PageHeader eyebrow="Mutual Trust Bank" title="Security Engineering Dashboard" />
+      <PageHeader eyebrow="Application Security" title="Security Scope Dashboard" />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
@@ -80,41 +80,41 @@ export function DashboardClient() {
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
-          <h2 className="text-sm font-semibold text-mtb-ink">Integration Summary</h2>
+        <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
+          <h2 className="text-sm font-semibold text-brand-ink">Integration Summary</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {summary.integrationDistribution.map((item) => (
               <div
                 key={item.name}
-                className="flex items-center justify-between rounded-md border border-mtb-line bg-slate-50 px-3 py-2"
+                className="flex items-center justify-between rounded-md border border-brand-line bg-slate-50 px-3 py-2"
               >
                 <span className="text-sm font-medium text-slate-700">{item.name}</span>
-                <span className="text-sm font-semibold text-mtb-red">{item.value}</span>
+                <span className="text-sm font-semibold text-brand-red">{item.value}</span>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
-          <h2 className="text-sm font-semibold text-mtb-ink">Scope Signals</h2>
+        <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
+          <h2 className="text-sm font-semibold text-brand-ink">Scope Signals</h2>
           <div className="mt-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-mtb-line pb-3">
+            <div className="flex items-center justify-between border-b border-brand-line pb-3">
               <span className="flex items-center gap-2 text-sm text-slate-600">
-                <Laptop className="h-4 w-4 text-mtb-red" />
+                <Laptop className="h-4 w-4 text-brand-red" />
                 Web apps
               </span>
               <strong>{summary.webApplications}</strong>
             </div>
-            <div className="flex items-center justify-between border-b border-mtb-line pb-3">
+            <div className="flex items-center justify-between border-b border-brand-line pb-3">
               <span className="flex items-center gap-2 text-sm text-slate-600">
-                <Smartphone className="h-4 w-4 text-mtb-red" />
+                <Smartphone className="h-4 w-4 text-brand-red" />
                 Mobile apps
               </span>
               <strong>{summary.mobileApplications}</strong>
             </div>
-            <div className="flex items-center justify-between border-b border-mtb-line pb-3">
+            <div className="flex items-center justify-between border-b border-brand-line pb-3">
               <span className="flex items-center gap-2 text-sm text-slate-600">
-                <Database className="h-4 w-4 text-mtb-red" />
+                <Database className="h-4 w-4 text-brand-red" />
                 DB entries
               </span>
               <strong>
@@ -123,7 +123,7 @@ export function DashboardClient() {
             </div>
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2 text-sm text-slate-600">
-                <AlertTriangle className="h-4 w-4 text-mtb-red" />
+                <AlertTriangle className="h-4 w-4 text-brand-red" />
                 Missing information
               </span>
               <strong>{summary.missingItems}</strong>
@@ -132,12 +132,12 @@ export function DashboardClient() {
         </section>
       </div>
 
-      <section className="mt-5 rounded-md border border-mtb-line bg-white shadow-panel">
-        <div className="border-b border-mtb-line p-4">
-          <h2 className="text-sm font-semibold text-mtb-ink">Server/IP Inventory</h2>
+      <section className="mt-5 rounded-md border border-brand-line bg-white shadow-panel">
+        <div className="border-b border-brand-line p-4">
+          <h2 className="text-sm font-semibold text-brand-ink">Server/IP Inventory</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-mtb-line text-sm">
+          <table className="min-w-full divide-y divide-brand-line text-sm">
             <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-3">Application</th>
@@ -148,10 +148,10 @@ export function DashboardClient() {
                 <th className="px-4 py-3">Exposure</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-mtb-line">
+            <tbody className="divide-y divide-brand-line">
               {applications.map((app) => (
                 <tr key={app.id}>
-                  <td className="px-4 py-3 font-medium text-mtb-ink">
+                  <td className="px-4 py-3 font-medium text-brand-ink">
                     {app.applicationName}
                   </td>
                   <td className="px-4 py-3 text-slate-600">

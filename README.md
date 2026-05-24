@@ -1,6 +1,6 @@
-# mtbsed
+# Security Scope Mapper
 
-Mutual Trust Bank Security Engineering Department web application for VAPT checklist intake, consolidation, readiness scoring, and pentest map generation.
+Security Engineering Department web application for VAPT checklist intake, consolidation, readiness scoring, and pentest map generation.
 
 ## Stack
 

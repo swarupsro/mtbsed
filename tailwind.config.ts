@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        mtb: {
+        brand: {
           red: "#d71920",
           redDark: "#a70f16",
           ink: "#14171f",

@@ -81,13 +81,13 @@ export function UploadPanel() {
 
   return (
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
-      <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
+      <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
         <label
           htmlFor="checklist-files"
-          className="flex min-h-64 cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center transition hover:border-mtb-red hover:bg-red-50/40"
+          className="flex min-h-64 cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center transition hover:border-brand-red hover:bg-red-50/40"
         >
-          <UploadCloud className="h-10 w-10 text-mtb-red" aria-hidden />
-          <span className="mt-4 text-base font-semibold text-mtb-ink">
+          <UploadCloud className="h-10 w-10 text-brand-red" aria-hidden />
+          <span className="mt-4 text-base font-semibold text-brand-ink">
             Upload Excel checklists
           </span>
           <span className="mt-2 text-sm text-slate-500">
@@ -113,15 +113,15 @@ export function UploadPanel() {
               return (
                 <div
                   key={`${file.name}-${file.size}`}
-                  className="flex items-center justify-between rounded-md border border-mtb-line px-3 py-2 text-sm"
+                  className="flex items-center justify-between rounded-md border border-brand-line px-3 py-2 text-sm"
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <FileSpreadsheet className="h-4 w-4 shrink-0 text-mtb-red" />
-                    <span className="truncate font-medium text-mtb-ink">
+                    <FileSpreadsheet className="h-4 w-4 shrink-0 text-brand-red" />
+                    <span className="truncate font-medium text-brand-ink">
                       {file.name}
                     </span>
                   </span>
-                  <span className={invalid ? "font-semibold text-mtb-red" : "text-slate-500"}>
+                  <span className={invalid ? "font-semibold text-brand-red" : "text-slate-500"}>
                     {formatBytes(file.size)}
                   </span>
                 </div>
@@ -141,7 +141,7 @@ export function UploadPanel() {
             type="button"
             onClick={handleUpload}
             disabled={busy}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-mtb-red px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-mtb-redDark disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-brand-red px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-redDark disabled:cursor-not-allowed disabled:opacity-60"
           >
             <UploadCloud className="h-4 w-4" aria-hidden />
             {busy ? "Processing..." : "Import Checklist"}
@@ -150,7 +150,7 @@ export function UploadPanel() {
             type="button"
             onClick={loadSampleData}
             disabled={busy}
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-mtb-line bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-mtb-red hover:text-mtb-red disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-brand-line bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-brand-red hover:text-brand-red disabled:cursor-not-allowed disabled:opacity-60"
           >
             <DatabaseBackup className="h-4 w-4" aria-hidden />
             Load Sample Data
@@ -159,29 +159,29 @@ export function UploadPanel() {
       </section>
 
       <aside className="space-y-5">
-        <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
-          <h2 className="text-sm font-semibold text-mtb-ink">Validation</h2>
+        <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
+          <h2 className="text-sm font-semibold text-brand-ink">Validation</h2>
           <div className="mt-4 space-y-3 text-sm text-slate-600">
-            <div className="flex items-center justify-between border-b border-mtb-line pb-3">
+            <div className="flex items-center justify-between border-b border-brand-line pb-3">
               <span>Selected files</span>
-              <strong className="text-mtb-ink">{files.length}</strong>
+              <strong className="text-brand-ink">{files.length}</strong>
             </div>
-            <div className="flex items-center justify-between border-b border-mtb-line pb-3">
+            <div className="flex items-center justify-between border-b border-brand-line pb-3">
               <span>Invalid files</span>
-              <strong className={invalidFiles.length ? "text-mtb-red" : "text-mtb-ink"}>
+              <strong className={invalidFiles.length ? "text-brand-red" : "text-brand-ink"}>
                 {invalidFiles.length}
               </strong>
             </div>
             <div className="flex items-center justify-between">
               <span>Maximum file size</span>
-              <strong className="text-mtb-ink">15 MB</strong>
+              <strong className="text-brand-ink">15 MB</strong>
             </div>
           </div>
         </section>
 
         {result ? (
-          <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
-            <h2 className="text-sm font-semibold text-mtb-ink">Import Result</h2>
+          <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
+            <h2 className="text-sm font-semibold text-brand-ink">Import Result</h2>
             <div className="mt-4 space-y-3 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-slate-600">Applications imported</span>
@@ -189,14 +189,14 @@ export function UploadPanel() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-slate-600">Files rejected</span>
-                <strong className="text-mtb-red">{result.errors.length}</strong>
+                <strong className="text-brand-red">{result.errors.length}</strong>
               </div>
             </div>
             {result.created.length > 0 ? (
               <div className="mt-4 space-y-2">
                 {result.created.map((app) => (
                   <div key={app.id} className="rounded-md bg-slate-50 px-3 py-2 text-sm">
-                    <p className="font-semibold text-mtb-ink">{app.applicationName}</p>
+                    <p className="font-semibold text-brand-ink">{app.applicationName}</p>
                     <p className="mt-1 text-xs text-slate-500">
                       {app.missingItems.length} missing items - {app.readiness.status}
                     </p>

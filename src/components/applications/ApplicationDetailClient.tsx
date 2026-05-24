@@ -11,12 +11,12 @@ export function ApplicationDetailClient({ id }: { id: string }) {
   const application = applications.find((app) => app.id === id);
 
   if (loading) {
-    return <div className="rounded-md border border-mtb-line bg-white p-6">Loading...</div>;
+    return <div className="rounded-md border border-brand-line bg-white p-6">Loading...</div>;
   }
 
   if (error || !application) {
     return (
-      <div className="rounded-md border border-mtb-line bg-white p-6 text-sm text-slate-600">
+      <div className="rounded-md border border-brand-line bg-white p-6 text-sm text-slate-600">
         {error || "Application not found."}
       </div>
     );
@@ -36,7 +36,7 @@ export function ApplicationDetailClient({ id }: { id: string }) {
         actions={
           <Link
             href="/applications"
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-mtb-line bg-white px-3 text-sm font-semibold text-slate-700 hover:border-mtb-red hover:text-mtb-red"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-brand-line bg-white px-3 text-sm font-semibold text-slate-700 hover:border-brand-red hover:text-brand-red"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
             Back
@@ -45,7 +45,7 @@ export function ApplicationDetailClient({ id }: { id: string }) {
       />
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
+        <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
           <div className="flex flex-wrap items-center gap-3">
             <ReadinessBadge
               status={application.readiness.status}
@@ -74,11 +74,11 @@ export function ApplicationDetailClient({ id }: { id: string }) {
               ["OS Version", application.osVersion],
               ["Platform", application.platform]
             ].map(([label, value]) => (
-              <div key={label} className="border-b border-mtb-line pb-3">
+              <div key={label} className="border-b border-brand-line pb-3">
                 <p className="text-xs font-semibold uppercase text-slate-500">
                   {label}
                 </p>
-                <p className="mt-1 text-sm font-medium text-mtb-ink">
+                <p className="mt-1 text-sm font-medium text-brand-ink">
                   {value || "Missing"}
                 </p>
               </div>
@@ -87,15 +87,15 @@ export function ApplicationDetailClient({ id }: { id: string }) {
         </section>
 
         <aside className="space-y-5">
-          <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
-            <h2 className="text-sm font-semibold text-mtb-ink">Readiness Checks</h2>
+          <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
+            <h2 className="text-sm font-semibold text-brand-ink">Readiness Checks</h2>
             <div className="mt-4 space-y-3">
               {application.readiness.checks.map((check) => (
                 <div key={check.key} className="flex gap-3 text-sm">
                   {check.passed ? (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   ) : (
-                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-mtb-red" />
+                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
                   )}
                   <span className="text-slate-700">{check.label}</span>
                 </div>
@@ -103,13 +103,13 @@ export function ApplicationDetailClient({ id }: { id: string }) {
             </div>
           </section>
 
-          <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
-            <h2 className="text-sm font-semibold text-mtb-ink">Suggested Testing</h2>
+          <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
+            <h2 className="text-sm font-semibold text-brand-ink">Suggested Testing</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {application.suggestedPentestTypes.map((type) => (
                 <span
                   key={type}
-                  className="rounded border border-mtb-line bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700"
+                  className="rounded border border-brand-line bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700"
                 >
                   {type}
                 </span>
@@ -119,12 +119,12 @@ export function ApplicationDetailClient({ id }: { id: string }) {
         </aside>
       </div>
 
-      <section className="mt-5 rounded-md border border-mtb-line bg-white shadow-panel">
-        <div className="border-b border-mtb-line p-4">
-          <h2 className="text-sm font-semibold text-mtb-ink">Parsed Checklist</h2>
+      <section className="mt-5 rounded-md border border-brand-line bg-white shadow-panel">
+        <div className="border-b border-brand-line p-4">
+          <h2 className="text-sm font-semibold text-brand-ink">Parsed Checklist</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-mtb-line text-sm">
+          <table className="min-w-full divide-y divide-brand-line text-sm">
             <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-3">Sheet</th>
@@ -135,11 +135,11 @@ export function ApplicationDetailClient({ id }: { id: string }) {
                 <th className="px-4 py-3">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-mtb-line">
+            <tbody className="divide-y divide-brand-line">
               {checklist.map((item) => (
                 <tr key={item.id} className={item.missing ? "bg-red-50/40" : ""}>
                   <td className="px-4 py-3 text-slate-600">{item.sheet}</td>
-                  <td className="px-4 py-3 font-medium text-mtb-ink">{item.label}</td>
+                  <td className="px-4 py-3 font-medium text-brand-ink">{item.label}</td>
                   <td className="px-4 py-3 text-slate-600">
                     {item.environment || "-"}
                   </td>
@@ -149,7 +149,7 @@ export function ApplicationDetailClient({ id }: { id: string }) {
                   <td className="px-4 py-3 text-slate-600">{item.remarks || "-"}</td>
                   <td className="px-4 py-3 text-sm">
                     {item.missing ? (
-                      <span className="font-semibold text-mtb-red">Missing</span>
+                      <span className="font-semibold text-brand-red">Missing</span>
                     ) : (
                       <span className="text-emerald-700">Captured</span>
                     )}

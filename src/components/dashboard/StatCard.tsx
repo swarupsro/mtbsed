@@ -15,19 +15,19 @@ export function StatCard({
   detail?: string;
 }) {
   const tones = {
-    red: "bg-mtb-red text-white",
-    dark: "bg-mtb-ink text-white",
+    red: "bg-brand-red text-white",
+    dark: "bg-brand-ink text-white",
     green: "bg-emerald-600 text-white",
-    amber: "bg-amber-500 text-mtb-ink",
+    amber: "bg-amber-500 text-brand-ink",
     blue: "bg-sky-600 text-white"
   };
 
   return (
-    <div className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
+    <div className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-slate-500">{label}</p>
-          <p className="mt-2 text-3xl font-semibold text-mtb-ink">{value}</p>
+          <p className="mt-2 text-3xl font-semibold text-brand-ink">{value}</p>
         </div>
         <div className={cn("flex h-11 w-11 items-center justify-center rounded-md", tones[tone])}>
           <Icon className="h-5 w-5" aria-hidden />

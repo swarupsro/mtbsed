@@ -10,7 +10,7 @@ export function ApplicationsPageClient() {
   const { applications, loading, error } = useApplications();
 
   if (loading) {
-    return <div className="rounded-md border border-mtb-line bg-white p-6">Loading...</div>;
+    return <div className="rounded-md border border-brand-line bg-white p-6">Loading...</div>;
   }
 
   if (error) {
@@ -29,7 +29,7 @@ export function ApplicationsPageClient() {
         actions={
           <Link
             href="/upload"
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-mtb-red px-4 text-sm font-semibold text-white hover:bg-mtb-redDark"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-brand-red px-4 text-sm font-semibold text-white hover:bg-brand-redDark"
           >
             <UploadCloud className="h-4 w-4" aria-hidden />
             Upload

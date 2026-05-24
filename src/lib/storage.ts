@@ -6,7 +6,7 @@ import type { ApplicationRecord } from "@/types/application";
 const BUNDLED_DB_PATH = path.join(process.cwd(), "data", "applications.json");
 const DATA_DIR =
   process.env.VERCEL === "1"
-    ? path.join(os.tmpdir(), "mtbsed")
+    ? path.join(os.tmpdir(), "security-scope-mapper")
     : path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "applications.json");
 

@@ -23,8 +23,8 @@ export function DonutChartPanel({
   data: Array<{ name: string; value: number }>;
 }) {
   return (
-    <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
-      <h2 className="text-sm font-semibold text-mtb-ink">{title}</h2>
+    <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
+      <h2 className="text-sm font-semibold text-brand-ink">{title}</h2>
       <div className="mt-4 h-64">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
@@ -54,7 +54,7 @@ export function DonutChartPanel({
               />
               {entry.name}
             </span>
-            <span className="font-semibold text-mtb-ink">{entry.value}</span>
+            <span className="font-semibold text-brand-ink">{entry.value}</span>
           </div>
         ))}
       </div>
@@ -70,8 +70,8 @@ export function BarChartPanel({
   data: Array<{ name: string; value: number }>;
 }) {
   return (
-    <section className="rounded-md border border-mtb-line bg-white p-5 shadow-panel">
-      <h2 className="text-sm font-semibold text-mtb-ink">{title}</h2>
+    <section className="rounded-md border border-brand-line bg-white p-5 shadow-panel">
+      <h2 className="text-sm font-semibold text-brand-ink">{title}</h2>
       <div className="mt-4 h-72">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, bottom: 36, left: 0 }}>

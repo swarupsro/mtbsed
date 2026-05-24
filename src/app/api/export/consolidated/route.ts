@@ -24,7 +24,7 @@ export async function GET() {
     headers: {
       "Content-Type":
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "Content-Disposition": 'attachment; filename="mtbsed-consolidated-data.xlsx"'
+      "Content-Disposition": 'attachment; filename="security-scope-mapper-consolidated-data.xlsx"'
     }
   });
 }

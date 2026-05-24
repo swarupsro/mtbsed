@@ -40,22 +40,22 @@ export function ApplicationTable({
   }, [applications, exposure, query, type]);
 
   return (
-    <section className="rounded-md border border-mtb-line bg-white shadow-panel">
-      <div className="flex flex-col gap-3 border-b border-mtb-line p-4 lg:flex-row lg:items-center lg:justify-between">
+    <section className="rounded-md border border-brand-line bg-white shadow-panel">
+      <div className="flex flex-col gap-3 border-b border-brand-line p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:max-w-md">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search applications"
-            className="h-10 w-full rounded-md border border-mtb-line bg-white pl-9 pr-3 text-sm outline-none focus:border-mtb-red focus:ring-2 focus:ring-mtb-red/15"
+            className="h-10 w-full rounded-md border border-brand-line bg-white pl-9 pr-3 text-sm outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/15"
           />
         </div>
         <div className="flex flex-wrap gap-2">
           <select
             value={type}
             onChange={(event) => setType(event.target.value)}
-            className="h-10 rounded-md border border-mtb-line bg-white px-3 text-sm outline-none focus:border-mtb-red"
+            className="h-10 rounded-md border border-brand-line bg-white px-3 text-sm outline-none focus:border-brand-red"
           >
             <option>All</option>
             <option>Web</option>
@@ -66,7 +66,7 @@ export function ApplicationTable({
           <select
             value={exposure}
             onChange={(event) => setExposure(event.target.value)}
-            className="h-10 rounded-md border border-mtb-line bg-white px-3 text-sm outline-none focus:border-mtb-red"
+            className="h-10 rounded-md border border-brand-line bg-white px-3 text-sm outline-none focus:border-brand-red"
           >
             <option>All</option>
             <option>Internet-facing</option>
@@ -78,7 +78,7 @@ export function ApplicationTable({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-mtb-line text-sm">
+        <table className="min-w-full divide-y divide-brand-line text-sm">
           <thead className="bg-slate-50">
             <tr className="text-left text-xs font-semibold uppercase text-slate-500">
               <th className="px-4 py-3">Application</th>
@@ -90,13 +90,13 @@ export function ApplicationTable({
               <th className="px-4 py-3">Missing</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-mtb-line bg-white">
+          <tbody className="divide-y divide-brand-line bg-white">
             {filtered.map((app) => (
               <tr key={app.id} className="hover:bg-slate-50">
                 <td className="px-4 py-3">
                   <Link
                     href={`/applications/${app.id}`}
-                    className="font-semibold text-mtb-ink hover:text-mtb-red"
+                    className="font-semibold text-brand-ink hover:text-brand-red"
                   >
                     {app.applicationName}
                   </Link>
@@ -118,7 +118,7 @@ export function ApplicationTable({
                     score={app.readiness.score}
                   />
                 </td>
-                <td className="px-4 py-3 font-semibold text-mtb-red">
+                <td className="px-4 py-3 font-semibold text-brand-red">
                   {app.missingItems.length}
                 </td>
               </tr>

@@ -24,7 +24,7 @@ export function ReportsClient() {
   }
 
   if (loading) {
-    return <div className="rounded-md border border-mtb-line bg-white p-6">Loading...</div>;
+    return <div className="rounded-md border border-brand-line bg-white p-6">Loading...</div>;
   }
 
   if (error) {
@@ -66,24 +66,24 @@ export function ReportsClient() {
         />
       </div>
 
-      <section className="mt-5 rounded-md border border-mtb-line bg-white p-5 shadow-panel">
-        <h2 className="text-sm font-semibold text-mtb-ink">Export Center</h2>
+      <section className="mt-5 rounded-md border border-brand-line bg-white p-5 shadow-panel">
+        <h2 className="text-sm font-semibold text-brand-ink">Export Center</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           <button
             type="button"
             onClick={() =>
               runExport(
                 "/api/export/consolidated",
-                "mtbsed-consolidated-data.xlsx",
+                "security-scope-mapper-consolidated-data.xlsx",
                 "consolidated"
               )
             }
             disabled={Boolean(exporting)}
-            className="flex min-h-36 flex-col items-start justify-between rounded-md border border-mtb-line bg-slate-50 p-4 text-left transition hover:border-mtb-red hover:bg-red-50/40 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-36 flex-col items-start justify-between rounded-md border border-brand-line bg-slate-50 p-4 text-left transition hover:border-brand-red hover:bg-red-50/40 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <FileSpreadsheet className="h-6 w-6 text-mtb-red" aria-hidden />
+            <FileSpreadsheet className="h-6 w-6 text-brand-red" aria-hidden />
             <span>
-              <span className="block font-semibold text-mtb-ink">
+              <span className="block font-semibold text-brand-ink">
                 Consolidated Excel
               </span>
               <span className="mt-1 block text-sm text-slate-500">
@@ -97,16 +97,16 @@ export function ReportsClient() {
             onClick={() =>
               runExport(
                 "/api/export/missing",
-                "mtbsed-missing-information.xlsx",
+                "security-scope-mapper-missing-information.xlsx",
                 "missing"
               )
             }
             disabled={Boolean(exporting)}
-            className="flex min-h-36 flex-col items-start justify-between rounded-md border border-mtb-line bg-slate-50 p-4 text-left transition hover:border-mtb-red hover:bg-red-50/40 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-36 flex-col items-start justify-between rounded-md border border-brand-line bg-slate-50 p-4 text-left transition hover:border-brand-red hover:bg-red-50/40 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <AlertTriangle className="h-6 w-6 text-mtb-red" aria-hidden />
+            <AlertTriangle className="h-6 w-6 text-brand-red" aria-hidden />
             <span>
-              <span className="block font-semibold text-mtb-ink">
+              <span className="block font-semibold text-brand-ink">
                 Missing Information
               </span>
               <span className="mt-1 block text-sm text-slate-500">
@@ -117,11 +117,11 @@ export function ReportsClient() {
 
           <Link
             href="/pentest-map"
-            className="flex min-h-36 flex-col items-start justify-between rounded-md border border-mtb-line bg-slate-50 p-4 text-left transition hover:border-mtb-red hover:bg-red-50/40"
+            className="flex min-h-36 flex-col items-start justify-between rounded-md border border-brand-line bg-slate-50 p-4 text-left transition hover:border-brand-red hover:bg-red-50/40"
           >
-            <Map className="h-6 w-6 text-mtb-red" aria-hidden />
+            <Map className="h-6 w-6 text-brand-red" aria-hidden />
             <span>
-              <span className="block font-semibold text-mtb-ink">
+              <span className="block font-semibold text-brand-ink">
                 Pentest Map PDF
               </span>
               <span className="mt-1 block text-sm text-slate-500">

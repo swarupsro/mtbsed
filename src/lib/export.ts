@@ -32,7 +32,7 @@ export function exportPentestMapPdf(application: ApplicationRecord) {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
-  doc.text("MTB Security Engineering Department - Pentest Map", margin, 32);
+  doc.text("Security Engineering Department - Pentest Map", margin, 32);
   doc.setFontSize(12);
   doc.text(application.applicationName, margin, 54);
 
